@@ -343,31 +343,37 @@ def detect_sweep_and_mss(
     Scans forward from search_start looking for sweeps of range_high/range_low
     and subsequent Market Structure Shifts.
 
+    A sweep is now registered when price breaches the range level (wick through)
+    on one or more candles, then CLAIMS back inside on a later candle. The sweep
+    extreme is the wick tip reached during the excursion - this catches setups
+    where price lingers beyond PDH/PDL for several candles before reversing
+    (the common "sweep and hold" rejection pattern seen on the XAUUSD chart).
+
+    Once swept, an MSS in the opposite direction confirms the reversal. MSS
+    confirmation uses the proper BOS-vs-MSS state machine (ported from
+    Lenny_Kiruthu's Pine Script): a structure break only counts as a genuine
+    MSS if it REVERSES the direction of the prior structure break. A break
+    that continues the same direction as the prior one is a BOS
+    (continuation), not an MSS, and does NOT confirm a reversal trade here.
+
+    min_displacement_ratio: the MSS candle's body must be at least this fraction
+    of the recent average candle range (a simple ATR-like measure over the prior
+    14 candles). A weak, barely-there close is a much lower-conviction break of
+    structure than one with genuine displacement behind it. Set to 0 to disable
+    this filter.
+
     IMPORTANT: this tracks the MOST RECENT sweep, not the first one of the day.
     Price often sweeps one side, fails to follow through, then later sweeps the
     other side and reverses for real - the dashboard should reflect whichever
     setup is currently live/actionable, not a stale one from earlier in the
-    session. Each new sweep (either side) overwrites any prior untracked state.
-
-    min_displacement_ratio: an MSS candle must have a real body, not just a
-    marginal close past structure - its body size (abs(close-open)) must be
-    at least this fraction of the recent average candle range (a simple
-    ATR-like measure over the prior 14 candles). A weak, barely-there close
-    is a much lower-conviction break of structure than one with genuine
-    displacement behind it. Set to 0 to disable this filter.
-
-    MSS confirmation uses the proper BOS-vs-MSS state machine (ported from
-    the "Multi Timeframe Break of Structure & Market Structure Shift" Pine
-    Script by Lenny_Kiruthu): a structure break only counts as a genuine
-    MSS if it REVERSES the direction of the prior structure break. A break
-    that continues the same direction as the prior one is a BOS
-    (continuation), not an MSS, and does NOT confirm a reversal trade here.
+    session.
     """
     highs, lows, closes = df["High"].values, df["Low"].values, df["Close"].values
     opens = df["Open"].values if "Open" in df.columns else closes.copy()
     result = {
         "sweep_detected": False, "sweep_side": None, "sweep_index": None, "sweep_price": None,
         "mss_confirmed": False, "mss_index": None, "direction": None, "invalidated": False,
+        "debug": "no_sweep",
     }
 
     structure_breaks = classify_structure_breaks(df, swings, use_high_low=True)
@@ -375,38 +381,61 @@ def detect_sweep_and_mss(
         (b["index"], b["direction"]): True for b in structure_breaks if b["type"] == "MSS"
     }
 
+    # Active excursion beyond the range: price breached but has not reclaimed yet.
+    # Tracks the wick-tip extreme so the SL anchors to the true sweep extreme,
+    # not just the reclaim candle's close.
+    excursion = None  # {"side": "high"/"low", "extreme": float, "extreme_index": int}
+
     for i in range(search_start, len(df)):
         if result["invalidated"]:
             break  # opposing liquidity already reached - this range is done for the session
 
-        # Only count this as a NEW sweep if the previous candle hadn't already
-        # poked past the level - otherwise a slow grind through the range
-        # (e.g. a strong trending continuation) would re-trigger "sweep" on
-        # almost every candle and falsely flip the reported direction.
-        prev_high_ok = i == 0 or highs[i - 1] <= range_high
-        prev_low_ok = i == 0 or lows[i - 1] >= range_low
+        # ---- PHASE 1: sweep detection (only until first sweep is registered) ----
+        if not result["sweep_detected"]:
+            high_breach = highs[i] > range_high
+            low_breach = lows[i] < range_low
 
-        # Once MSS has confirmed a direction, we're targeting the OPPOSING
-        # liquidity (e.g. sweep of PDH -> short -> target PDL). Once price
-        # actually reaches that opposing level, the setup has played out -
-        # stop looking for anything further on this range, rather than
-        # starting a brand new setup in the other direction.
-        if result["mss_confirmed"]:
-            if result["direction"] == "long" and highs[i] >= range_high:
-                result["invalidated"] = True
-            elif result["direction"] == "short" and lows[i] <= range_low:
-                result["invalidated"] = True
-        else:
-            if lows[i] < range_low and closes[i] > range_low and prev_low_ok:
-                result.update(sweep_detected=True, sweep_side="low", sweep_index=i, sweep_price=lows[i],
-                               mss_confirmed=False, mss_index=None, direction=None)
-            elif highs[i] > range_high and closes[i] < range_high and prev_high_ok:
-                result.update(sweep_detected=True, sweep_side="high", sweep_index=i, sweep_price=highs[i],
-                               mss_confirmed=False, mss_index=None, direction=None)
+            if excursion is None:
+                # No active excursion - look for a fresh breach of either side
+                if high_breach:
+                    excursion = {"side": "high", "extreme": highs[i], "extreme_index": i}
+                elif low_breach:
+                    excursion = {"side": "low", "extreme": lows[i], "extreme_index": i}
+            else:
+                # Active excursion - extend the extreme if this candle goes further
+                if excursion["side"] == "high" and high_breach and highs[i] > excursion["extreme"]:
+                    excursion["extreme"] = highs[i]
+                    excursion["extreme_index"] = i
+                elif excursion["side"] == "low" and low_breach and lows[i] < excursion["extreme"]:
+                    excursion["extreme"] = lows[i]
+                    excursion["extreme_index"] = i
 
+            # Reclaim: price closed back inside the range after breaching it.
+            # This registers the sweep - the sweep extreme is the wick tip from
+            # the excursion, and the sweep_index is the reclaim candle.
+            if excursion is not None:
+                reclaimed = (
+                    (excursion["side"] == "high" and closes[i] <= range_high)
+                    or (excursion["side"] == "low" and closes[i] >= range_low)
+                )
+                if reclaimed:
+                    result.update(
+                        sweep_detected=True,
+                        sweep_side=excursion["side"],
+                        sweep_index=i,
+                        sweep_price=excursion["extreme"],
+                        mss_confirmed=False,
+                        mss_index=None,
+                        direction=None,
+                    )
+                    result["debug"] = (
+                        f"sweep_{excursion['side']}_idx_{i}_extreme_{excursion['extreme']:.4f}"
+                    )
+                    excursion = None  # cleared - sweep registered
+
+        # ---- PHASE 2: MSS confirmation (after sweep, before MSS) ----
         if result["sweep_detected"] and not result["mss_confirmed"]:
-            sweep_i = result["sweep_index"]
-            if i <= sweep_i:
+            if i <= result["sweep_index"]:
                 continue
 
             # displacement check: this candle's body vs recent average range
@@ -421,11 +450,22 @@ def detect_sweep_and_mss(
                 # (not just BOS continuation) breaking to the upside here
                 if (i, "long") in mss_by_index_direction and has_displacement:
                     result.update(mss_confirmed=True, mss_index=i, direction="long")
+                    result["debug"] = f"mss_confirmed_long_idx_{i}"
             else:
                 if (i, "short") in mss_by_index_direction and has_displacement:
                     result.update(mss_confirmed=True, mss_index=i, direction="short")
-            # NOTE: no `break` here anymore - we keep scanning to the end of the
-            # data so a later opposite sweep can still override this if it happens
+                    result["debug"] = f"mss_confirmed_short_idx_{i}"
+            # NOTE: no `break` here - keep scanning so a later opposite sweep
+            # can still override this if it happens before MSS confirms.
+
+        # ---- PHASE 3: invalidation (after MSS confirmed) ----
+        if result["mss_confirmed"]:
+            if result["direction"] == "long" and highs[i] >= range_high:
+                result["invalidated"] = True
+                result["debug"] = "invalidated_long_at_range_high"
+            elif result["direction"] == "short" and lows[i] <= range_low:
+                result["invalidated"] = True
+                result["debug"] = "invalidated_short_at_range_low"
 
     return result
 
@@ -660,12 +700,15 @@ def analyze_daily_setup(df_daily: pd.DataFrame, df_intraday: pd.DataFrame, symbo
 
     if not state.sweep_detected:
         state.status = "waiting"
-        state.notes = "No sweep of PDH/PDL yet today."
+        state.notes = f"No sweep of PDH/PDL yet today. [gate: {scan.get('debug', 'no_sweep')}]"
         return state
 
     if not state.mss_confirmed:
         state.status = "sweep_only"
-        state.notes = f"Sweep of PD{'L' if state.sweep_side=='low' else 'H'} detected - waiting for MSS confirmation."
+        state.notes = (
+            f"Sweep of PD{'L' if state.sweep_side=='low' else 'H'} detected - waiting for MSS confirmation. "
+            f"[gate: {scan.get('debug', 'swept_no_mss')}]"
+        )
         return state
 
     # HTF bias: derived from the 4H timeframe (built from the full intraday
