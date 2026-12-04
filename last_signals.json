@@ -1,11 +1,9 @@
 {
-  "GOLD|Daily PDH/PDL|long|3710.06000": true,
   "NAS100|Daily PDH/PDL|long|27088.40000": true,
-  "USDJPY|Daily PDH/PDL|short|160.52900": true,
+  "EURUSD|Daily PDH/PDL|long|1.08316": true,
   "GBPUSD|Daily PDH/PDL|long|1.29541": true,
   "BTCUSD|Daily PDH/PDL|long|52228.50000": true,
   "USDCAD|Daily PDH/PDL|short|1.42752": true,
-  "NZDUSD|Daily PDH/PDL|long|0.53977": true,
   "GER30|Daily PDH/PDL|long|25830.40000": true,
-  "GER30|Major Liquidity (30m)|long|25855.90000": true
+  "GER30|Major Liquidity (1h)|long|25901.90000": true
 }
