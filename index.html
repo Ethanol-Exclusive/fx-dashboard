@@ -59,7 +59,7 @@
 <body>
 <header>
   <h1>Exclusive FX — Daily Setup Dashboard</h1>
-  <div class="ts">Updated 2026-12-05 03:04</div>
+  <div class="ts">Updated 2026-12-07 04:52</div>
   <a class="refresh-btn" href="https://github.com/Ethanol-Exclusive/fx-dashboard/actions/workflows/update-dashboard.yml" target="_blank" rel="noopener">
     ⟳ Refresh Analysis
   </a>
@@ -72,11 +72,16 @@
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">Daily PDH/PDL</span>
-        <span class="status-pill" style="background:#555">WAITING</span>
+        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
       </div>
       <div class="range">Previous Day: 3630.7200 — 3796.8300</div>
       
-      <div class="notes">Not enough of today's session data yet.</div>
+        <div class="levels">
+          <div class="row"><span>Swept</span><b>Previous Day HIGH</b></div>
+          <div class="row"><span>Sweep price</span><b>3823.3400</b></div>
+        </div>
+        
+      <div class="notes">Sweep of PDH detected - waiting for MSS confirmation. [gate: sweep_high_idx_7_extreme_3823.3400]</div>
     </div>
     
       
@@ -87,7 +92,7 @@
       </div>
       
       
-      <div class="notes">Outside NY session right now (22:04 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
+      <div class="notes">Outside NY session right now (23:52 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
     </div>
     
       
@@ -97,14 +102,14 @@
         <span class="setup-name">Major Liquidity (15m)</span>
         <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
       </div>
-      <div class="range">Consolidation Range (3H/2L touches): 3640.6900 — 3658.4400</div>
+      <div class="range">Consolidation Range (2H/4L touches): 3763.5150 — 3781.2050</div>
       
         <div class="levels">
-          <div class="row"><span>Swept</span><b>Consolidation Range (3H/2L touches) LOW</b></div>
-          <div class="row"><span>Sweep price</span><b>3631.1200</b></div>
+          <div class="row"><span>Swept</span><b>Consolidation Range (2H/4L touches) LOW</b></div>
+          <div class="row"><span>Sweep price</span><b>3762.2200</b></div>
         </div>
         
-      <div class="notes">Liquidity grab of range LOW detected at 3631.1200 (range: 3640.6900 — 3658.4400). Waiting for MSS confirmation of reversal.</div>
+      <div class="notes">Liquidity grab of range LOW detected at 3762.2200 (range: 3763.5150 — 3781.2050). Waiting for MSS confirmation of reversal.</div>
     </div>
     
     </div>
@@ -115,11 +120,16 @@
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">Daily PDH/PDL</span>
-        <span class="status-pill" style="background:#555">WAITING</span>
+        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
       </div>
       <div class="range">Previous Day: 26783.8000 — 27697.4000</div>
       
-      <div class="notes">Not enough of today's session data yet.</div>
+        <div class="levels">
+          <div class="row"><span>Swept</span><b>Previous Day LOW</b></div>
+          <div class="row"><span>Sweep price</span><b>26585.8000</b></div>
+        </div>
+        
+      <div class="notes">Sweep of PDL detected - waiting for MSS confirmation. [gate: sweep_low_idx_10_extreme_26585.8000]</div>
     </div>
     
       
@@ -130,7 +140,7 @@
       </div>
       
       
-      <div class="notes">Outside NY session right now (22:04 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
+      <div class="notes">Outside NY session right now (23:52 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
     </div>
     
       
@@ -138,16 +148,11 @@
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">Major Liquidity (15m)</span>
-        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
+        <span class="status-pill" style="background:#555">FILTERED — no entry</span>
       </div>
       <div class="range">Consolidation Range (2H/4L touches): 27093.6000 — 27220.2000</div>
       
-        <div class="levels">
-          <div class="row"><span>Swept</span><b>Consolidation Range (2H/4L touches) HIGH</b></div>
-          <div class="row"><span>Sweep price</span><b>27290.8000</b></div>
-        </div>
-        
-      <div class="notes">Liquidity grab of range HIGH detected at 27290.8000 (range: 27093.6000 — 27220.2000). Waiting for MSS confirmation of reversal.</div>
+      <div class="notes">MSS confirmed SHORT after liquidity grab at 27290.8000. Price broke outside the consolidation range before confirming — waiting for price to return inside the range before entering.</div>
     </div>
     
     </div>
@@ -162,7 +167,7 @@
       </div>
       <div class="range">Previous Day: 1.0790 — 1.0860</div>
       
-      <div class="notes">Not enough of today's session data yet.</div>
+      <div class="notes">No sweep of PDH/PDL yet today. [gate: no_sweep]</div>
     </div>
     
       
@@ -173,24 +178,19 @@
       </div>
       
       
-      <div class="notes">Outside NY session right now (22:04 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
+      <div class="notes">Outside NY session right now (23:52 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
     </div>
     
       
       
     <div class="setup-card">
       <div class="setup-header">
-        <span class="setup-name">Major Liquidity (1h)</span>
-        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
+        <span class="setup-name">Major Liquidity (15m)</span>
+        <span class="status-pill" style="background:#555">WAITING</span>
       </div>
-      <div class="range">Consolidation Range (5H/2L touches): 1.0790 — 1.0841</div>
+      <div class="range">Consolidation Range (6H/19L touches): 1.0816 — 1.0844</div>
       
-        <div class="levels">
-          <div class="row"><span>Swept</span><b>Consolidation Range (5H/2L touches) HIGH</b></div>
-          <div class="row"><span>Sweep price</span><b>1.0860</b></div>
-        </div>
-        
-      <div class="notes">Liquidity grab of range HIGH detected at 1.0860 (range: 1.0790 — 1.0841). Waiting for MSS confirmation of reversal.</div>
+      <div class="notes">Consolidation zone identified: 1.0816 — 1.0844 (6 high touches, 19 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
     </div>
     
     </div>
@@ -205,7 +205,7 @@
       </div>
       <div class="range">Previous Day: 160.3740 — 161.1680</div>
       
-      <div class="notes">Not enough of today's session data yet.</div>
+      <div class="notes">No sweep of PDH/PDL yet today. [gate: no_sweep]</div>
     </div>
     
       
@@ -216,7 +216,7 @@
       </div>
       
       
-      <div class="notes">Outside NY session right now (22:04 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
+      <div class="notes">Outside NY session right now (23:52 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
     </div>
     
       
@@ -226,9 +226,9 @@
         <span class="setup-name">Major Liquidity (15m)</span>
         <span class="status-pill" style="background:#555">WAITING</span>
       </div>
-      <div class="range">Consolidation Range (23H/7L touches): 160.3740 — 161.1680</div>
+      <div class="range">Consolidation Range (20H/7L touches): 160.3740 — 161.1680</div>
       
-      <div class="notes">Consolidation zone identified: 160.3740 — 161.1680 (23 high touches, 7 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
+      <div class="notes">Consolidation zone identified: 160.3740 — 161.1680 (20 high touches, 7 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
     </div>
     
     </div>
@@ -243,7 +243,7 @@
       </div>
       <div class="range">Previous Day: 1.2918 — 1.3014</div>
       
-      <div class="notes">Not enough of today's session data yet.</div>
+      <div class="notes">No sweep of PDH/PDL yet today. [gate: no_sweep]</div>
     </div>
     
       
@@ -254,7 +254,7 @@
       </div>
       
       
-      <div class="notes">Outside NY session right now (22:04 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
+      <div class="notes">Outside NY session right now (23:52 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
     </div>
     
       
@@ -264,9 +264,9 @@
         <span class="setup-name">Major Liquidity (15m)</span>
         <span class="status-pill" style="background:#555">WAITING</span>
       </div>
-      <div class="range">Consolidation Range (3H/2L touches): 1.2977 — 1.3011</div>
+      <div class="range">Consolidation Range (3H/11L touches): 1.2976 — 1.3011</div>
       
-      <div class="notes">Consolidation zone identified: 1.2977 — 1.3011 (3 high touches, 2 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
+      <div class="notes">Consolidation zone identified: 1.2976 — 1.3011 (3 high touches, 11 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
     </div>
     
     </div>
@@ -281,7 +281,7 @@
       </div>
       <div class="range">Previous Day: 47431.0000 — 54267.0000</div>
       
-      <div class="notes">Not enough of today's session data yet.</div>
+      <div class="notes">No sweep of PDH/PDL yet today. [gate: no_sweep]</div>
     </div>
     
       
@@ -292,7 +292,7 @@
       </div>
       
       
-      <div class="notes">Outside NY session right now (22:04 NY) - this setup only looks for entries between 8:00 and 17:00 NY.</div>
+      <div class="notes">Outside NY session right now (23:52 NY) - this setup only looks for entries between 8:00 and 17:00 NY.</div>
     </div>
     
       
@@ -319,7 +319,7 @@
       </div>
       <div class="range">Previous Day: 0.6554 — 0.6628</div>
       
-      <div class="notes">Not enough of today's session data yet.</div>
+      <div class="notes">No sweep of PDH/PDL yet today. [gate: no_sweep]</div>
     </div>
     
       
@@ -330,7 +330,7 @@
       </div>
       
       
-      <div class="notes">Outside NY session right now (22:04 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
+      <div class="notes">Outside NY session right now (23:52 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
     </div>
     
       
@@ -340,9 +340,9 @@
         <span class="setup-name">Major Liquidity (15m)</span>
         <span class="status-pill" style="background:#555">WAITING</span>
       </div>
-      <div class="range">Consolidation Range (7H/13L touches): 0.6579 — 0.6600</div>
+      <div class="range">Consolidation Range (10H/6L touches): 0.6570 — 0.6600</div>
       
-      <div class="notes">Consolidation zone identified: 0.6579 — 0.6600 (7 high touches, 13 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
+      <div class="notes">Consolidation zone identified: 0.6570 — 0.6600 (10 high touches, 6 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
     </div>
     
     </div>
@@ -357,7 +357,7 @@
       </div>
       <div class="range">Previous Day: 50648.6000 — 51419.3000</div>
       
-      <div class="notes">Not enough of today's session data yet.</div>
+      <div class="notes">No sweep of PDH/PDL yet today. [gate: no_sweep]</div>
     </div>
     
       
@@ -368,7 +368,7 @@
       </div>
       
       
-      <div class="notes">Outside NY session right now (22:04 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
+      <div class="notes">Outside NY session right now (23:52 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
     </div>
     
       
@@ -378,14 +378,14 @@
         <span class="setup-name">Major Liquidity (30m)</span>
         <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
       </div>
-      <div class="range">Consolidation Range (2H/2L touches): 50904.3000 — 51157.3000</div>
+      <div class="range">Consolidation Range (5H/2L touches): 50614.9000 — 50843.9000</div>
       
         <div class="levels">
-          <div class="row"><span>Swept</span><b>Consolidation Range (2H/2L touches) HIGH</b></div>
-          <div class="row"><span>Sweep price</span><b>51242.3000</b></div>
+          <div class="row"><span>Swept</span><b>Consolidation Range (5H/2L touches) LOW</b></div>
+          <div class="row"><span>Sweep price</span><b>50510.4000</b></div>
         </div>
         
-      <div class="notes">Liquidity grab of range HIGH detected at 51242.3000 (range: 50904.3000 — 51157.3000). Waiting for MSS confirmation of reversal.</div>
+      <div class="notes">Liquidity grab of range LOW detected at 50510.4000 (range: 50614.9000 — 50843.9000). Waiting for MSS confirmation of reversal.</div>
     </div>
     
     </div>
@@ -400,7 +400,7 @@
       </div>
       <div class="range">Previous Day: 1.4176 — 1.4288</div>
       
-      <div class="notes">Not enough of today's session data yet.</div>
+      <div class="notes">No sweep of PDH/PDL yet today. [gate: no_sweep]</div>
     </div>
     
       
@@ -411,24 +411,19 @@
       </div>
       
       
-      <div class="notes">Outside NY session right now (22:04 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
+      <div class="notes">Outside NY session right now (23:52 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
     </div>
     
       
       
     <div class="setup-card">
       <div class="setup-header">
-        <span class="setup-name">Major Liquidity (1h)</span>
-        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
+        <span class="setup-name">Major Liquidity (15m)</span>
+        <span class="status-pill" style="background:#555">WAITING</span>
       </div>
-      <div class="range">Consolidation Range (11H/9L touches): 1.4222 — 1.4288</div>
+      <div class="range">Consolidation Range (18H/2L touches): 1.4185 — 1.4238</div>
       
-        <div class="levels">
-          <div class="row"><span>Swept</span><b>Consolidation Range (11H/9L touches) LOW</b></div>
-          <div class="row"><span>Sweep price</span><b>1.4176</b></div>
-        </div>
-        
-      <div class="notes">Liquidity grab of range LOW detected at 1.4176 (range: 1.4222 — 1.4288). Waiting for MSS confirmation of reversal.</div>
+      <div class="notes">Consolidation zone identified: 1.4185 — 1.4238 (18 high touches, 2 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
     </div>
     
     </div>
@@ -443,7 +438,7 @@
       </div>
       <div class="range">Previous Day: 0.5361 — 0.5402</div>
       
-      <div class="notes">Not enough of today's session data yet.</div>
+      <div class="notes">No sweep of PDH/PDL yet today. [gate: no_sweep]</div>
     </div>
     
       
@@ -454,24 +449,19 @@
       </div>
       
       
-      <div class="notes">Outside NY session right now (22:04 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
+      <div class="notes">Outside NY session right now (23:52 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
     </div>
     
       
       
     <div class="setup-card">
       <div class="setup-header">
-        <span class="setup-name">Major Liquidity (1h)</span>
-        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
+        <span class="setup-name">Major Liquidity (15m)</span>
+        <span class="status-pill" style="background:#555">WAITING</span>
       </div>
-      <div class="range">Consolidation Range (6H/2L touches): 0.5369 — 0.5395</div>
+      <div class="range">Consolidation Range (6H/5L touches): 0.5370 — 0.5393</div>
       
-        <div class="levels">
-          <div class="row"><span>Swept</span><b>Consolidation Range (6H/2L touches) LOW</b></div>
-          <div class="row"><span>Sweep price</span><b>0.5361</b></div>
-        </div>
-        
-      <div class="notes">Liquidity grab of range LOW detected at 0.5361 (range: 0.5369 — 0.5395). Waiting for MSS confirmation of reversal.</div>
+      <div class="notes">Consolidation zone identified: 0.5370 — 0.5393 (6 high touches, 5 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
     </div>
     
     </div>
@@ -486,7 +476,7 @@
       </div>
       <div class="range">Previous Day: 25678.4000 — 26003.3000</div>
       
-      <div class="notes">Not enough of today's session data yet.</div>
+      <div class="notes">No sweep of PDH/PDL yet today. [gate: no_sweep]</div>
     </div>
     
       
@@ -497,7 +487,7 @@
       </div>
       
       
-      <div class="notes">Outside NY session right now (22:04 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
+      <div class="notes">Outside NY session right now (23:52 NY) - this setup only looks for entries between 9:00 and 17:00 NY.</div>
     </div>
     
       
@@ -505,13 +495,13 @@
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">Major Liquidity (1h)</span>
-        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
+        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE ⚠</span>
       </div>
       <div class="range">Consolidation Range (2H/2L touches): 25802.4000 — 25919.4000</div>
       
         <div class="levels">
           <div class="dir" style="color:#1e9e5a">BUY</div>
-          
+          <div class="row" style="color:#c9a227"><span>⚠ Against 4H trend</span><b></b></div>
           <div class="row"><span>Entry</span><b>25901.9000</b></div>
           <div class="row"><span>Stop Loss</span><b>25746.4000</b></div>
           <div class="row"><span>TP1 (→ move SL to BE)</span><b>25919.4000</b></div>
@@ -519,7 +509,7 @@
           <div class="row"><span>Confluence</span><b>FVG, Breaker Block, Order Block, Precise Breaker Block</b></div>
         </div>
         
-      <div class="notes">MSS confirmed LONG after major liquidity grab at 25746.4000 (range: 25802.4000 — 25919.4000). Entry ~25901.9000, SL 25746.4000, TP1 25919.4, TP2 25942.9. Confluence: FVG, Breaker Block, Order Block, Precise Breaker Block.</div>
+      <div class="notes">MSS confirmed LONG [AGAINST TREND] after major liquidity grab at 25746.4000 (range: 25802.4000 — 25919.4000). Entry ~25901.9000, SL 25746.4000, TP1 25919.4, TP2 25942.9. Confluence: FVG, Breaker Block, Order Block, Precise Breaker Block.</div>
     </div>
     
     </div>
