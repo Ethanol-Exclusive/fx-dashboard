@@ -1,4 +1,7 @@
 {
-  "GOLD|Major Liquidity (15m)|short|3753.91500": true,
-  "GER30|Major Liquidity (1h)|short|25869.40000": true
+  "GOLD|Major Liquidity (30m)|long|3761.87000": true,
+  "NAS100|Daily PDH/PDL|long|26479.40000": true,
+  "USDJPY|Daily PDH/PDL|short|160.81000": true,
+  "GBPUSD|Daily PDH/PDL|short|1.30142": true,
+  "USDCAD|Daily PDH/PDL|long|1.42485": true
 }
