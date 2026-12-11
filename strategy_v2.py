@@ -188,6 +188,13 @@ def classify_structure_breaks(
                 breaks.append({"index": i, "type": "BOS", "direction": "long"})
             elif prev_breakout_type == -1:
                 breaks.append({"index": i, "type": "MSS", "direction": "long"})
+            else:
+                # First break this session - still emit it. The caller that
+                # matters (post-sweep confirmation) must be able to accept
+                # it as the reversal signal; silently dropping it is what
+                # caused genuine sweep -> rip reversals to be missed when
+                # the scan starts fresh each day.
+                breaks.append({"index": i, "type": "FIRST", "direction": "long"})
             high_present = False
             prev_breakout_type = 1
 
@@ -196,6 +203,8 @@ def classify_structure_breaks(
                 breaks.append({"index": i, "type": "BOS", "direction": "short"})
             elif prev_breakout_type == 1:
                 breaks.append({"index": i, "type": "MSS", "direction": "short"})
+            else:
+                breaks.append({"index": i, "type": "FIRST", "direction": "short"})
             low_present = False
             prev_breakout_type = -1
 
@@ -349,12 +358,15 @@ def detect_sweep_and_mss(
     where price lingers beyond PDH/PDL for several candles before reversing
     (the common "sweep and hold" rejection pattern seen on the XAUUSD chart).
 
-    Once swept, an MSS in the opposite direction confirms the reversal. MSS
-    confirmation uses the proper BOS-vs-MSS state machine (ported from
-    Lenny_Kiruthu's Pine Script): a structure break only counts as a genuine
-    MSS if it REVERSES the direction of the prior structure break. A break
-    that continues the same direction as the prior one is a BOS
-    (continuation), not an MSS, and does NOT confirm a reversal trade here.
+    Once swept, a structure break in the opposite direction confirms the
+    reversal. NOTE (fix): MSS confirmation no longer requires the break to
+    be labelled "MSS" by the BOS-vs-MSS state machine. That state machine
+    resets at the start of each day's scan, so the first bullish break
+    after a low sweep was labelled BOS/FIRST (never MSS) and genuine V-shaped
+    sweep -> rip reversals were permanently missed. Post-sweep, context is
+    what matters: ANY structure break in the trade direction after a valid
+    sweep (MSS, BOS re-break, or a session's FIRST break) confirms, provided
+    it has displacement. The displacement filter is the real quality gate.
 
     min_displacement_ratio: the MSS candle's body must be at least this fraction
     of the recent average candle range (a simple ATR-like measure over the prior
@@ -362,11 +374,13 @@ def detect_sweep_and_mss(
     structure than one with genuine displacement behind it. Set to 0 to disable
     this filter.
 
-    IMPORTANT: this tracks the MOST RECENT sweep, not the first one of the day.
-    Price often sweeps one side, fails to follow through, then later sweeps the
-    other side and reverses for real - the dashboard should reflect whichever
-    setup is currently live/actionable, not a stale one from earlier in the
-    session.
+    IMPORTANT: this tracks the MOST RECENT sweep before MSS confirmation, not
+    the first one of the day. Price often sweeps one side, fails to follow
+    through, then later sweeps the other side and reverses for real - the
+    dashboard should reflect whichever setup is currently live/actionable, not
+    a stale one from earlier in the session. (Fix: Phase 1 previously stopped
+    scanning once the first sweep registered, so a later opposite sweep could
+    never override it despite this note.)
     """
     highs, lows, closes = df["High"].values, df["Low"].values, df["Close"].values
     opens = df["Open"].values if "Open" in df.columns else closes.copy()
@@ -377,8 +391,11 @@ def detect_sweep_and_mss(
     }
 
     structure_breaks = classify_structure_breaks(df, swings, use_high_low=True)
-    mss_by_index_direction = {
-        (b["index"], b["direction"]): True for b in structure_breaks if b["type"] == "MSS"
+    # Any structure break (MSS / BOS / FIRST-of-session) in the given
+    # direction can confirm a post-sweep reversal - see docstring. The
+    # BOS-vs-MSS label is retained only for diagnostics.
+    break_by_index_direction = {
+        (b["index"], b["direction"]): b["type"] for b in structure_breaks
     }
 
     # Active excursion beyond the range: price breached but has not reclaimed yet.
@@ -390,8 +407,10 @@ def detect_sweep_and_mss(
         if result["invalidated"]:
             break  # opposing liquidity already reached - this range is done for the session
 
-        # ---- PHASE 1: sweep detection (only until first sweep is registered) ----
-        if not result["sweep_detected"]:
+        # ---- PHASE 1: sweep detection (until MSS confirms) ----
+        # Runs until MSS is confirmed so the MOST RECENT valid sweep wins:
+        # a fresh excursion + reclaim replaces an earlier, unconfirmed sweep.
+        if not result["mss_confirmed"]:
             high_breach = highs[i] > range_high
             low_breach = lows[i] < range_low
 
@@ -419,6 +438,9 @@ def detect_sweep_and_mss(
                     or (excursion["side"] == "low" and closes[i] >= range_low)
                 )
                 if reclaimed:
+                    # Always overwrite: latest sweep before MSS is the live one.
+                    # (If a sweep was already registered and price has since
+                    # moved away, excursion only re-arms on a fresh breach.)
                     result.update(
                         sweep_detected=True,
                         sweep_side=excursion["side"],
@@ -435,7 +457,13 @@ def detect_sweep_and_mss(
 
         # ---- PHASE 2: MSS confirmation (after sweep, before MSS) ----
         if result["sweep_detected"] and not result["mss_confirmed"]:
-            if i <= result["sweep_index"]:
+            # NOTE: do NOT skip the sweep candle itself (i == sweep_index).
+            # On AUDUSD/NZDUSD-style reversals price closes below PDL for a
+            # few candles, then ONE impulsive candle reclaims PDL and breaks
+            # the minor swing high in the same candle - the reclaim IS the
+            # MSS candle. Skipping i <= sweep_index made that candle
+            # invisible and the rip was never confirmed.
+            if i < result["sweep_index"]:
                 continue
 
             # displacement check: this candle's body vs recent average range
@@ -446,15 +474,66 @@ def detect_sweep_and_mss(
             has_displacement = (avg_range == 0) or (body_size >= min_displacement_ratio * avg_range)
 
             if result["sweep_side"] == "low":
-                # a low sweep sets up a LONG reversal - needs a genuine MSS
-                # (not just BOS continuation) breaking to the upside here
-                if (i, "long") in mss_by_index_direction and has_displacement:
+                # Low sweep -> LONG. Any upward structure break at/after the
+                # sweep confirms (MSS, BOS re-break, or session-first break),
+                # gated by displacement - see docstring for why the old
+                # MSS-only rule missed genuine V-reversals.
+                btype = break_by_index_direction.get((i, "long"))
+                if btype is not None and has_displacement:
                     result.update(mss_confirmed=True, mss_index=i, direction="long")
-                    result["debug"] = f"mss_confirmed_long_idx_{i}"
+                    result["debug"] = f"mss_confirmed_long_idx_{i}_break_{btype}"
+                # Fallback for the "consumed swing high" case: price may have
+                # already wicked through that swing high on an earlier candle
+                # (which 'used up' the break in the state machine), so the
+                # impulsive reclaim candle produces NO break event. If this
+                # candle closes back above range_low with displacement AND
+                # above the most recent swing high formed at/after the sweep,
+                # that is a genuine structure shift - confirm it directly.
+                # (At i == sweep_index the close is >= range_low by the
+                # reclaim definition, so this also covers same-candle
+                # reclaim+break with no break event.)
+                if not result["mss_confirmed"] and has_displacement and closes[i] >= range_low:
+                    # Prefer swing highs formed at/after the sweep; if price
+                    # ripped straight through without forming one, fall back
+                    # to the most recent swing high before it (the level the
+                    # impulsive candle is breaking - e.g. a 2H swing low on
+                    # the short mirror). The sweep extreme itself is never
+                    # used as the reference level.
+                    recent_highs = [s.price for s in swings
+                                    if s.kind == "high"
+                                    and result["sweep_index"] <= s.index <= i]
+                    if not recent_highs:
+                        prior_highs = [s.price for s in swings
+                                       if s.kind == "high" and s.index < i
+                                       and s.index != result["sweep_index"]]
+                        recent_highs = prior_highs[-1:] if prior_highs else []
+                    if recent_highs and closes[i] > recent_highs[-1]:
+                        result.update(mss_confirmed=True, mss_index=i, direction="long")
+                        result["debug"] = (
+                            f"mss_confirmed_long_idx_{i}_reclaim_above_swinghigh_"
+                            f"{recent_highs[-1]:.4f}"
+                        )
             else:
-                if (i, "short") in mss_by_index_direction and has_displacement:
+                btype = break_by_index_direction.get((i, "short"))
+                if btype is not None and has_displacement:
                     result.update(mss_confirmed=True, mss_index=i, direction="short")
-                    result["debug"] = f"mss_confirmed_short_idx_{i}"
+                    result["debug"] = f"mss_confirmed_short_idx_{i}_break_{btype}"
+                # Mirror fallback (see long branch above).
+                if not result["mss_confirmed"] and has_displacement and closes[i] <= range_high:
+                    recent_lows = [s.price for s in swings
+                                   if s.kind == "low"
+                                   and result["sweep_index"] <= s.index <= i]
+                    if not recent_lows:
+                        prior_lows = [s.price for s in swings
+                                      if s.kind == "low" and s.index < i
+                                      and s.index != result["sweep_index"]]
+                        recent_lows = prior_lows[-1:] if prior_lows else []
+                    if recent_lows and closes[i] < recent_lows[-1]:
+                        result.update(mss_confirmed=True, mss_index=i, direction="short")
+                        result["debug"] = (
+                            f"mss_confirmed_short_idx_{i}_reclaim_below_swinglow_"
+                            f"{recent_lows[-1]:.4f}"
+                        )
             # NOTE: no `break` here - keep scanning so a later opposite sweep
             # can still override this if it happens before MSS confirms.
 
@@ -746,13 +825,12 @@ def analyze_daily_setup(df_daily: pd.DataFrame, df_intraday: pd.DataFrame, symbo
         entry_price = intraday_today["Close"].values[entry_idx]
 
     confluence = check_fvg_breaker_confluence(entry_idx, state.direction, fvgs, breakers, order_blocks=order_blocks)
-    if not confluence:
-        state.status = "mss_confirmed"
-        state.notes = (
-            f"MSS confirmed {state.direction.upper()} and price is inside the range, but no FVG or breaker "
-            f"block confluence found yet - waiting for confluence before entering."
-        )
-        return state
+    # Confluence is a quality tag, NOT a hard gate. V-shaped sweep->rip
+    # reversals are precisely the moves most likely to lack a nearby FVG /
+    # order block (the origin candles are already green), so blocking the
+    # entry here missed exactly the best trades. Entry fires on sweep+MSS;
+    # "none" is flagged in the notes instead.
+    no_conf_tag = "" if confluence else " [no FVG/breaker confluence]"
 
     state.entry_price = entry_price
     state.stop_loss = state.sweep_price
@@ -769,7 +847,7 @@ def analyze_daily_setup(df_daily: pd.DataFrame, df_intraday: pd.DataFrame, symbo
     state.status = "mss_confirmed"
     trend_tag = " [AGAINST TREND]" if state.against_trend else ""
     state.notes = (
-        f"MSS confirmed {state.direction.upper()}{trend_tag}. Entry ~{entry_price:.4f}, "
+        f"MSS confirmed {state.direction.upper()}{trend_tag}{no_conf_tag}. Entry ~{entry_price:.4f}, "
         f"SL {state.stop_loss:.4f}, TP1 {state.tp1}, TP2 {state.tp2}. "
         f"Confluence: {', '.join(state.confluence) if state.confluence else 'none'}."
     )
@@ -949,13 +1027,8 @@ def analyze_ny_crt_setup(df_4h: pd.DataFrame, df_intraday: pd.DataFrame, symbol:
     if precise_breaker is not None:
         confluence.append("Precise Breaker Block")
 
-    if not confluence:
-        state.status = "mss_confirmed"
-        state.notes = (
-            f"MSS confirmed {state.direction.upper()} and price is inside the CRT range, but no FVG or "
-            f"breaker block confluence found yet - waiting for confluence before entering."
-        )
-        return state
+    # Confluence is a tag, not a hard gate (see Setup A note).
+    no_conf_tag = "" if confluence else " [no FVG/breaker confluence]"
 
     state.entry_price = entry_price
     state.stop_loss = state.sweep_price
@@ -973,7 +1046,7 @@ def analyze_ny_crt_setup(df_4h: pd.DataFrame, df_intraday: pd.DataFrame, symbol:
     state.status = "mss_confirmed"
     trend_tag = " [AGAINST TREND]" if state.against_trend else ""
     state.notes = (
-        f"MSS confirmed {state.direction.upper()} off 5AM NY range{trend_tag}. Entry ~{entry_price:.4f}, "
+        f"MSS confirmed {state.direction.upper()} off 5AM NY range{trend_tag}{no_conf_tag}. Entry ~{entry_price:.4f}, "
         f"SL {state.stop_loss:.4f}, TP1 {state.tp1}, TP2 {state.tp2}. "
         f"Confluence: {', '.join(state.confluence) if state.confluence else 'none'}."
     )
@@ -1257,30 +1330,38 @@ def analyze_major_liquidity_setup(
         )
         return state
 
-    # Treat the grab as a sweep in detect_sweep_and_mss terms:
-    # search for an MSS from the grab index onward
+    # The grab IS the sweep. (Fix: previously this re-ran
+    # detect_sweep_and_mss from the return candle, which requires a FRESH
+    # excursion+reclaim of the range - on a genuine grab->rip reversal price
+    # never sweeps again, so the grab was discarded and MSS was never seen.)
     state.sweep_detected = True
     state.sweep_side = grab["grab_side"]
     state.sweep_index = grab["grab_index"]
     state.sweep_price = grab["grab_extreme"]
 
     swings = find_swings(df_work, lookback=3)
-    scan = detect_sweep_and_mss(
-        df_work, range_high, range_low, swings,
-        search_start=max(0, grab["return_index"] - 2),
-    )
 
-    # If detect_sweep_and_mss found a fresh sweep + MSS in the region,
-    # use it; otherwise fall back to our grab info + no MSS yet
-    if scan["sweep_detected"] and scan["mss_confirmed"]:
-        state.sweep_index = scan["sweep_index"]
-        state.sweep_price = scan["sweep_price"]
-        state.sweep_side = scan["sweep_side"]
-        state.mss_confirmed = True
-        state.mss_index = scan["mss_index"]
-        state.direction = scan["direction"]
-    elif not scan["mss_confirmed"]:
-        # We know there was a grab but no MSS yet
+    # Search directly for the first opposite-direction structure break
+    # (MSS/BOS/FIRST) with displacement at/after the grab's return candle.
+    highs_g = df_work["High"].values
+    lows_g = df_work["Low"].values
+    closes_g = df_work["Close"].values
+    opens_g = df_work["Open"].values if "Open" in df_work.columns else closes_g.copy()
+    want_direction: Direction = "long" if grab["grab_side"] == "low" else "short"
+    breaks_after = classify_structure_breaks(df_work, swings, use_high_low=True)
+    mss_idx = None
+    for b in breaks_after:
+        if b["direction"] != want_direction or b["index"] < grab["return_index"]:
+            continue
+        bi = b["index"]
+        body = abs(closes_g[bi] - opens_g[bi])
+        lb = max(0, bi - 14)
+        avg_rng = (highs_g[lb:bi] - lows_g[lb:bi]).mean() if bi > lb else 0
+        if avg_rng == 0 or body >= 0.5 * avg_rng:
+            mss_idx = bi
+            break
+
+    if mss_idx is None:
         state.status = "sweep_only"
         side_label = "HIGH" if grab["grab_side"] == "high" else "LOW"
         state.notes = (
@@ -1289,6 +1370,10 @@ def analyze_major_liquidity_setup(
             f"Waiting for MSS confirmation of reversal."
         )
         return state
+
+    state.mss_confirmed = True
+    state.mss_index = mss_idx
+    state.direction = want_direction
 
     # --- MSS confirmed ---
     # HTF bias from the data we have (resample to 4H equivalent)
@@ -1334,13 +1419,8 @@ def analyze_major_liquidity_setup(
     if precise_breaker is not None:
         confluence.append("Precise Breaker Block")
 
-    if not confluence:
-        state.status = "mss_confirmed"
-        state.notes = (
-            f"MSS confirmed {state.direction.upper()} after liquidity grab at {state.sweep_price:.4f}. "
-            f"No FVG or breaker block confluence yet — waiting for confluence before entering."
-        )
-        return state
+    # Confluence is a tag, not a hard gate (see Setup A note).
+    no_conf_tag = "" if confluence else " [no FVG/breaker confluence]"
 
     state.entry_price = float(entry_price)
     state.stop_loss = state.sweep_price
@@ -1359,7 +1439,7 @@ def analyze_major_liquidity_setup(
     state.status = "mss_confirmed"
     trend_tag = " [AGAINST TREND]" if state.against_trend else ""
     state.notes = (
-        f"MSS confirmed {state.direction.upper()}{trend_tag} after major liquidity grab at "
+        f"MSS confirmed {state.direction.upper()}{trend_tag}{no_conf_tag} after major liquidity grab at "
         f"{state.sweep_price:.4f} (range: {range_low:.4f} — {range_high:.4f}). "
         f"Entry ~{state.entry_price:.4f}, SL {state.stop_loss:.4f}, "
         f"TP1 {state.tp1}, TP2 {state.tp2}. "
@@ -1422,18 +1502,19 @@ def run_major_liquidity_across_timeframes(
 # 5-minute fully-confirmed signal for NY CRT setups
 # --------------------------------------------------------------------------- #
 #
-# A signal is only fired when ALL of the following are met — identical
-# requirements to the other two setups, just evaluated on 5m data:
+# A signal is fired when the following are met — identical requirements
+# to the other setups, just evaluated on 5m data:
 #
 #   1. The NY CRT range (5AM 4H candle) must be defined and valid.
 #   2. A sweep of the CRT range high or low must have occurred on 5m
 #      (wick through, close back inside — same definition as Setup B).
-#   3. An MSS in the OPPOSITE direction must confirm the reversal.
-#   4. At least one confluence factor (FVG, Breaker Block, Precise Breaker
-#      Block, or Order Block) must be present near the entry point.
-#   5. The entry must be INSIDE the CRT range (same re-entry rule).
+#   3. A structure break in the OPPOSITE direction must confirm the reversal
+#      (with displacement; see detect_sweep_and_mss).
+#   4. The entry must be INSIDE the CRT range (same re-entry rule).
 #
-# Nothing is sent until every one of those gates is cleared.
+# Confluence (FVG / Breaker / Order Block) is a quality tag, not a gate:
+# it is reported when present and flagged as "none" when absent, so
+# V-shaped sweep->rip reversals are no longer silently missed.
 
 
 @dataclass
@@ -1476,8 +1557,9 @@ def analyze_ny_crt_5m(
       - htf_bias from the 4H data ("bullish" / "bearish" / "neutral"),
         used to tag against-trend signals (they still fire, just flagged).
 
-    Returns a fully-populated MSSSignal if ALL confirmation requirements
-    are met, or None if any gate fails.
+    Returns a fully-populated MSSSignal if the structural confirmation
+    requirements (sweep + break + in-range entry) are met, or None if any
+    of those fails. Confluence is tagged, not gated.
     """
     if df_5m is None or df_5m.empty or len(df_5m) < 8:
         return None
@@ -1503,8 +1585,8 @@ def analyze_ny_crt_5m(
     sweep_price: float = scan["sweep_price"]
     mss_index: int = scan["mss_index"]
 
-    # Gate 4: at least one confluence factor
-    # Gate 5: entry must be inside the CRT range (re-entry rule)
+    # Gate 4: entry must be inside the CRT range (re-entry rule).
+    # Confluence is checked below as a tag only.
     reentry_idx, reentry_price = find_entry_after_range_reentry(
         df_5m, mss_index, direction, crt_range_low, crt_range_high
     )
@@ -1530,9 +1612,10 @@ def analyze_ny_crt_5m(
     if precise_breaker is not None:
         confluence.append("Precise Breaker Block")
 
-    if not confluence:
-        # All structural requirements met but no confluence — not a signal yet
-        return None
+    # Confluence is a tag, not a hard gate (see Setup A note) - fire the
+    # signal with confluence=[] and flag it in the notes instead of
+    # silently returning None.
+    no_conf_tag = "" if confluence else " [no FVG/breaker confluence]"
 
     # Trend tag
     against_trend = not bias_allows_direction(htf_bias, direction)
@@ -1548,9 +1631,9 @@ def analyze_ny_crt_5m(
     tp2 = liquidity[1].price if len(liquidity) >= 2 else None
 
     trend_tag = " [AGAINST TREND]" if against_trend else ""
-    conf_str = ", ".join(confluence)
+    conf_str = ", ".join(confluence) if confluence else "none"
     notes = (
-        f"5m fully confirmed {direction.upper()}{trend_tag} off NY CRT range "
+        f"5m fully confirmed {direction.upper()}{trend_tag}{no_conf_tag} off NY CRT range "
         f"({crt_range_low:.4f}–{crt_range_high:.4f}). "
         f"Entry ~{entry_price:.4f}, SL {sweep_price:.4f}. "
         f"Confluence: {conf_str}."
