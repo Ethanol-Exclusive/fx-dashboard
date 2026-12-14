@@ -1,4 +1,8 @@
 {
-  "US30|Major Liquidity (1h)|long|49161.00000": true,
-  "GER30|Major Liquidity (30m)|long|25260.00000": true
+  "GOLD|Daily PDH/PDL|short|3694.84000": true,
+  "NAS100|Daily PDH/PDL|short|26248.60000": true,
+  "BTCUSD|Daily PDH/PDL|short|47126.00000": true,
+  "US30|Major Liquidity (15m)|short|49260.00000": true,
+  "GER30|Daily PDH/PDL|short|25281.80000": true,
+  "GER30|Major Liquidity (15m)|short|25309.30000": true
 }
