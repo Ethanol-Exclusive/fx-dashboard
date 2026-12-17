@@ -1,5 +1,7 @@
 {
-  "NAS100|Major Liquidity (30m)|long|26113.10000": true,
+  "GOLD|Major Liquidity (30m)|short|3676.26500": true,
   "US30|Daily PDH/PDL|short|47971.80000": true,
-  "NZDUSD|Daily PDH/PDL|long|0.53162": true
+  "NZDUSD|Daily PDH/PDL|long|0.53162": true,
+  "NZDUSD|Major Liquidity (30m)|short|0.53153": true,
+  "GER30|Major Liquidity (15m)|long|25144.30000": true
 }
