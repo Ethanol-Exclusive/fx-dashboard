@@ -59,7 +59,7 @@
 <body>
 <header>
   <h1>Exclusive FX — Daily Setup Dashboard</h1>
-  <div class="ts">Updated 2026-12-17 15:24</div>
+  <div class="ts">Updated 2026-12-17 19:49</div>
   <a class="refresh-btn" href="https://github.com/Ethanol-Exclusive/fx-dashboard/actions/workflows/update-dashboard.yml" target="_blank" rel="noopener">
     ⟳ Refresh Analysis
   </a>
@@ -72,11 +72,16 @@
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">Daily PDH/PDL</span>
-        <span class="status-pill" style="background:#555">WAITING</span>
+        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
       </div>
       <div class="range">Previous Day: 3613.6450 — 3704.2100</div>
       
-      <div class="notes">No sweep of PDH/PDL yet today. [gate: no_sweep]</div>
+        <div class="levels">
+          <div class="row"><span>Swept</span><b>Previous Day HIGH</b></div>
+          <div class="row"><span>Sweep price</span><b>3719.3000</b></div>
+        </div>
+        
+      <div class="notes">Sweep of PDH detected - waiting for MSS confirmation. [gate: sweep_high_idx_78_extreme_3719.3000]</div>
     </div>
     
       
@@ -89,24 +94,43 @@
       
         <div class="levels">
           <div class="row"><span>Swept</span><b>5AM NY Candle LOW</b></div>
-          <div class="row"><span>Sweep price</span><b>3661.0900</b></div>
+          <div class="row"><span>Sweep price</span><b>3670.0200</b></div>
         </div>
         
       <div class="notes">Sweep of 5AM range detected - waiting for MSS confirmation (check 5m/15m for entry timing).</div>
     </div>
     
       
+    <div class="setup-card mss-card">
+      <div class="setup-header">
+        <span class="setup-name">NY 5AM CRT (5m confirmed)</span>
+        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
+      </div>
+      <div class="range">CRT Range: 3671.8700 — 3698.9000</div>
+      <div class="levels">
+        <div class="dir" style="color:#1e9e5a">BUY</div>
+        
+        <div class="row"><span>Entry</span><b>3678.7000</b></div>
+        <div class="row"><span>Stop Loss</span><b>3670.2550</b></div>
+        <div class="row"><span>TP1 (→ move SL to BE)</span><b>3698.9000</b></div>
+        <div class="row"><span>TP2</span><b>—</b></div>
+        <div class="row"><span>Confluence</span><b>FVG, Breaker Block, Precise Breaker Block</b></div>
+        
+      </div>
+      <div class="notes">5m fully confirmed LONG off NY CRT range (3671.8700–3698.9000). Entry ~3678.7000, SL 3670.2550. Confluence: FVG, Breaker Block, Precise Breaker Block.</div>
+    </div>
+    
       
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">Major Liquidity (30m)</span>
-        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
+        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE ⚠</span>
       </div>
       <div class="range">Consolidation Range (2H/3L touches): 3671.2700 — 3689.1050</div>
       
         <div class="levels">
           <div class="dir" style="color:#c0392b">SELL</div>
-          
+          <div class="row" style="color:#c9a227"><span>⚠ Against 4H trend</span><b></b></div>
           <div class="row"><span>Entry</span><b>3676.2650</b></div>
           <div class="row"><span>Stop Loss</span><b>3691.3200</b></div>
           <div class="row"><span>TP1 (→ move SL to BE)</span><b>3675.4650</b></div>
@@ -114,7 +138,7 @@
           <div class="row"><span>Confluence</span><b>FVG, Breaker Block, Order Block</b></div>
         </div>
         
-      <div class="notes">MSS confirmed SHORT after major liquidity grab at 3691.3200 (range: 3671.2700 — 3689.1050). Entry ~3676.2650, SL 3691.3200, TP1 3675.465, TP2 3674.495. Confluence: FVG, Breaker Block, Order Block.</div>
+      <div class="notes">MSS confirmed SHORT [AGAINST TREND] after major liquidity grab at 3691.3200 (range: 3671.2700 — 3689.1050). Entry ~3676.2650, SL 3691.3200, TP1 3675.465, TP2 3674.495. Confluence: FVG, Breaker Block, Order Block.</div>
     </div>
     
     </div>
@@ -147,12 +171,12 @@
       
     <div class="setup-card">
       <div class="setup-header">
-        <span class="setup-name">Major Liquidity (15m)</span>
+        <span class="setup-name">Major Liquidity (30m)</span>
         <span class="status-pill" style="background:#555">FILTERED — no entry</span>
       </div>
-      <div class="range">Consolidation Range (4H/4L touches): 26687.3000 — 26785.6000</div>
+      <div class="range">Consolidation Range (4H/3L touches): 26687.3000 — 26785.6000</div>
       
-      <div class="notes">MSS confirmed LONG after liquidity grab at 26627.9000. Price broke outside the consolidation range before confirming — waiting for price to return inside the range before entering.</div>
+      <div class="notes">MSS confirmed LONG after liquidity grab at 26626.0000. Price broke outside the consolidation range before confirming — waiting for price to return inside the range before entering.</div>
     </div>
     
     </div>
@@ -174,28 +198,42 @@
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">NY 5AM CRT</span>
-        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
+        <span class="status-pill" style="background:#555">FILTERED — no entry</span>
       </div>
       <div class="range">5AM NY Candle: 1.0694 — 1.0723</div>
       
-        <div class="levels">
-          <div class="row"><span>Swept</span><b>5AM NY Candle LOW</b></div>
-          <div class="row"><span>Sweep price</span><b>1.0684</b></div>
-        </div>
-        
-      <div class="notes">Sweep of 5AM range detected - waiting for MSS confirmation (check 5m/15m for entry timing).</div>
+      <div class="notes">MSS confirmed LONG, but price broke outside the CRT range before confirming - waiting for price to return inside the range before entering.</div>
     </div>
     
       
+    <div class="setup-card mss-card">
+      <div class="setup-header">
+        <span class="setup-name">NY 5AM CRT (5m confirmed)</span>
+        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
+      </div>
+      <div class="range">CRT Range: 1.0694 — 1.0723</div>
+      <div class="levels">
+        <div class="dir" style="color:#1e9e5a">BUY</div>
+        
+        <div class="row"><span>Entry</span><b>1.0705</b></div>
+        <div class="row"><span>Stop Loss</span><b>1.0684</b></div>
+        <div class="row"><span>TP1 (→ move SL to BE)</span><b>1.0706</b></div>
+        <div class="row"><span>TP2</span><b>1.0723</b></div>
+        <div class="row"><span>Confluence</span><b>FVG, Breaker Block, Precise Breaker Block</b></div>
+        
+      </div>
+      <div class="notes">5m fully confirmed LONG off NY CRT range (1.0694–1.0723). Entry ~1.0705, SL 1.0684. Confluence: FVG, Breaker Block, Precise Breaker Block.</div>
+    </div>
+    
       
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">Major Liquidity (15m)</span>
         <span class="status-pill" style="background:#555">WAITING</span>
       </div>
-      <div class="range">Consolidation Range (3H/29L touches): 1.0673 — 1.0723</div>
+      <div class="range">Consolidation Range (13H/29L touches): 1.0673 — 1.0723</div>
       
-      <div class="notes">Consolidation zone identified: 1.0673 — 1.0723 (3 high touches, 29 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
+      <div class="notes">Consolidation zone identified: 1.0673 — 1.0723 (13 high touches, 29 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
     </div>
     
     </div>
@@ -244,16 +282,21 @@
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">Daily PDH/PDL</span>
-        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
+        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
       </div>
       <div class="range">Previous Day: 1.2728 — 1.2851</div>
       
         <div class="levels">
-          <div class="row"><span>Swept</span><b>Previous Day LOW</b></div>
-          <div class="row"><span>Sweep price</span><b>1.2721</b></div>
+          <div class="dir" style="color:#1e9e5a">BUY</div>
+          
+          <div class="row"><span>Entry</span><b>1.2792</b></div>
+          <div class="row"><span>Stop Loss</span><b>1.2722</b></div>
+          <div class="row"><span>TP1 (→ move SL to BE)</span><b>1.2792</b></div>
+          <div class="row"><span>TP2</span><b>1.2794</b></div>
+          <div class="row"><span>Confluence</span><b>FVG, Breaker Block, Order Block</b></div>
         </div>
         
-      <div class="notes">Sweep of PDL detected - waiting for MSS confirmation. [gate: sweep_low_idx_68_extreme_1.2721]</div>
+      <div class="notes">MSS confirmed LONG. Entry ~1.2792, SL 1.2722, TP1 1.27924, TP2 1.27944. Confluence: FVG, Breaker Block, Order Block.</div>
     </div>
     
       
@@ -274,14 +317,14 @@
         <span class="setup-name">Major Liquidity (30m)</span>
         <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
       </div>
-      <div class="range">Consolidation Range (6H/4L touches): 1.2732 — 1.2794</div>
+      <div class="range">Consolidation Range (4H/3L touches): 1.2721 — 1.2783</div>
       
         <div class="levels">
-          <div class="row"><span>Swept</span><b>Consolidation Range (6H/4L touches) LOW</b></div>
-          <div class="row"><span>Sweep price</span><b>1.2714</b></div>
+          <div class="row"><span>Swept</span><b>Consolidation Range (4H/3L touches) HIGH</b></div>
+          <div class="row"><span>Sweep price</span><b>1.2789</b></div>
         </div>
         
-      <div class="notes">Liquidity grab of range LOW detected at 1.2714 (range: 1.2732 — 1.2794). Waiting for MSS confirmation of reversal.</div>
+      <div class="notes">Liquidity grab of range HIGH detected at 1.2789 (range: 1.2721 — 1.2783). Waiting for MSS confirmation of reversal.</div>
     </div>
     
     </div>
@@ -298,10 +341,10 @@
       
         <div class="levels">
           <div class="row"><span>Swept</span><b>Previous Day HIGH</b></div>
-          <div class="row"><span>Sweep price</span><b>45886.0000</b></div>
+          <div class="row"><span>Sweep price</span><b>46246.0000</b></div>
         </div>
         
-      <div class="notes">Sweep of PDH detected - waiting for MSS confirmation. [gate: sweep_high_idx_65_extreme_45886.0000]</div>
+      <div class="notes">Sweep of PDH detected - waiting for MSS confirmation. [gate: sweep_high_idx_69_extreme_46246.0000]</div>
     </div>
     
       
@@ -321,6 +364,25 @@
     </div>
     
       
+    <div class="setup-card mss-card">
+      <div class="setup-header">
+        <span class="setup-name">NY 5AM CRT (5m confirmed)</span>
+        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
+      </div>
+      <div class="range">CRT Range: 44767.0000 — 45886.0000</div>
+      <div class="levels">
+        <div class="dir" style="color:#c0392b">SELL</div>
+        <div class="row" style="color:#c9a227"><span>⚠ Against 4H trend</span><b></b></div>
+        <div class="row"><span>Entry</span><b>45887.5000</b></div>
+        <div class="row"><span>Stop Loss</span><b>46246.0000</b></div>
+        <div class="row"><span>TP1 (→ move SL to BE)</span><b>45839.0000</b></div>
+        <div class="row"><span>TP2</span><b>45102.0000</b></div>
+        <div class="row"><span>Confluence</span><b>FVG, Breaker Block, Precise Breaker Block</b></div>
+        
+      </div>
+      <div class="notes">5m fully confirmed SHORT [AGAINST TREND] off NY CRT range (44767.0000–45886.0000). Entry ~45887.5000, SL 46246.0000. Confluence: FVG, Breaker Block, Precise Breaker Block.</div>
+    </div>
+    
       
     <div class="setup-card">
       <div class="setup-header">
@@ -346,10 +408,10 @@
       
         <div class="levels">
           <div class="row"><span>Swept</span><b>Previous Day HIGH</b></div>
-          <div class="row"><span>Sweep price</span><b>0.6441</b></div>
+          <div class="row"><span>Sweep price</span><b>0.6440</b></div>
         </div>
         
-      <div class="notes">Sweep of PDH detected - waiting for MSS confirmation. [gate: sweep_high_idx_60_extreme_0.6441]</div>
+      <div class="notes">Sweep of PDH detected - waiting for MSS confirmation. [gate: sweep_high_idx_79_extreme_0.6440]</div>
     </div>
     
       
@@ -361,28 +423,42 @@
       <div class="range">5AM NY Candle: 0.6413 — 0.6441</div>
       
         <div class="levels">
-          <div class="row"><span>Swept</span><b>5AM NY Candle LOW</b></div>
-          <div class="row"><span>Sweep price</span><b>0.6411</b></div>
+          <div class="row"><span>Swept</span><b>5AM NY Candle HIGH</b></div>
+          <div class="row"><span>Sweep price</span><b>0.6444</b></div>
         </div>
         
       <div class="notes">Sweep of 5AM range detected - waiting for MSS confirmation (check 5m/15m for entry timing).</div>
     </div>
     
       
+    <div class="setup-card mss-card">
+      <div class="setup-header">
+        <span class="setup-name">NY 5AM CRT (5m confirmed)</span>
+        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
+      </div>
+      <div class="range">CRT Range: 0.6413 — 0.6441</div>
+      <div class="levels">
+        <div class="dir" style="color:#1e9e5a">BUY</div>
+        
+        <div class="row"><span>Entry</span><b>0.6427</b></div>
+        <div class="row"><span>Stop Loss</span><b>0.6411</b></div>
+        <div class="row"><span>TP1 (→ move SL to BE)</span><b>0.6441</b></div>
+        <div class="row"><span>TP2</span><b>—</b></div>
+        <div class="row"><span>Confluence</span><b>FVG, Breaker Block, Order Block, Precise Breaker Block</b></div>
+        
+      </div>
+      <div class="notes">5m fully confirmed LONG off NY CRT range (0.6413–0.6441). Entry ~0.6427, SL 0.6411. Confluence: FVG, Breaker Block, Order Block, Precise Breaker Block.</div>
+    </div>
+    
       
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">Major Liquidity (15m)</span>
-        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
+        <span class="status-pill" style="background:#555">WAITING</span>
       </div>
-      <div class="range">Consolidation Range (2H/2L touches): 0.6398 — 0.6428</div>
+      <div class="range">Consolidation Range (5H/2L touches): 0.6418 — 0.6447</div>
       
-        <div class="levels">
-          <div class="row"><span>Swept</span><b>Consolidation Range (2H/2L touches) HIGH</b></div>
-          <div class="row"><span>Sweep price</span><b>0.6434</b></div>
-        </div>
-        
-      <div class="notes">Liquidity grab of range HIGH detected at 0.6434 (range: 0.6398 — 0.6428). Waiting for MSS confirmation of reversal.</div>
+      <div class="notes">Consolidation zone identified: 0.6418 — 0.6447 (5 high touches, 2 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
     </div>
     
     </div>
@@ -428,9 +504,9 @@
         <span class="setup-name">Major Liquidity (15m)</span>
         <span class="status-pill" style="background:#555">WAITING</span>
       </div>
-      <div class="range">Consolidation Range (5H/9L touches): 48094.2000 — 48292.8000</div>
+      <div class="range">Consolidation Range (4H/2L touches): 48750.8000 — 48932.4000</div>
       
-      <div class="notes">Consolidation zone identified: 48094.2000 — 48292.8000 (5 high touches, 9 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
+      <div class="notes">Consolidation zone identified: 48750.8000 — 48932.4000 (4 high touches, 2 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
     </div>
     
     </div>
@@ -452,28 +528,52 @@
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">NY 5AM CRT</span>
-        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
+        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
       </div>
       <div class="range">5AM NY Candle: 1.4435 — 1.4463</div>
       
         <div class="levels">
-          <div class="row"><span>Swept</span><b>5AM NY Candle HIGH</b></div>
-          <div class="row"><span>Sweep price</span><b>1.4472</b></div>
+          <div class="dir" style="color:#c0392b">SELL</div>
+          
+          <div class="row"><span>Entry</span><b>1.4446</b></div>
+          <div class="row"><span>Stop Loss</span><b>1.4464</b></div>
+          <div class="row"><span>TP1 (→ move SL to BE)</span><b>1.4441</b></div>
+          <div class="row"><span>TP2</span><b>1.4435</b></div>
+          <div class="row"><span>Confluence</span><b>FVG, Breaker Block, Precise Breaker Block</b></div>
         </div>
         
-      <div class="notes">Sweep of 5AM range detected - waiting for MSS confirmation (check 5m/15m for entry timing).</div>
+      <div class="notes">MSS confirmed SHORT off 5AM NY range. Entry ~1.4446, SL 1.4464, TP1 1.44413, TP2 1.44351. Confluence: FVG, Breaker Block, Precise Breaker Block.</div>
     </div>
     
       
+    <div class="setup-card mss-card">
+      <div class="setup-header">
+        <span class="setup-name">NY 5AM CRT (5m confirmed)</span>
+        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
+      </div>
+      <div class="range">CRT Range: 1.4435 — 1.4463</div>
+      <div class="levels">
+        <div class="dir" style="color:#c0392b">SELL</div>
+        
+        <div class="row"><span>Entry</span><b>1.4458</b></div>
+        <div class="row"><span>Stop Loss</span><b>1.4464</b></div>
+        <div class="row"><span>TP1 (→ move SL to BE)</span><b>1.4456</b></div>
+        <div class="row"><span>TP2</span><b>1.4435</b></div>
+        <div class="row"><span>Confluence</span><b>FVG, Breaker Block</b></div>
+        
+      </div>
+      <div class="notes">5m fully confirmed SHORT off NY CRT range (1.4435–1.4463). Entry ~1.4458, SL 1.4464. Confluence: FVG, Breaker Block.</div>
+    </div>
+    
       
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">Major Liquidity (15m)</span>
         <span class="status-pill" style="background:#555">WAITING</span>
       </div>
-      <div class="range">Consolidation Range (22H/6L touches): 1.4435 — 1.4485</div>
+      <div class="range">Consolidation Range (9H/8L touches): 1.4435 — 1.4482</div>
       
-      <div class="notes">Consolidation zone identified: 1.4435 — 1.4485 (22 high touches, 6 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
+      <div class="notes">Consolidation zone identified: 1.4435 — 1.4482 (9 high touches, 8 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
     </div>
     
     </div>
@@ -484,13 +584,13 @@
     <div class="setup-card">
       <div class="setup-header">
         <span class="setup-name">Daily PDH/PDL</span>
-        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE ⚠</span>
+        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
       </div>
       <div class="range">Previous Day: 0.5315 — 0.5368</div>
       
         <div class="levels">
           <div class="dir" style="color:#1e9e5a">BUY</div>
-          <div class="row" style="color:#c9a227"><span>⚠ Against 4H trend</span><b></b></div>
+          
           <div class="row"><span>Entry</span><b>0.5316</b></div>
           <div class="row"><span>Stop Loss</span><b>0.5312</b></div>
           <div class="row"><span>TP1 (→ move SL to BE)</span><b>0.5319</b></div>
@@ -498,7 +598,7 @@
           <div class="row"><span>Confluence</span><b>—</b></div>
         </div>
         
-      <div class="notes">MSS confirmed LONG [AGAINST TREND] [no FVG/breaker confluence]. Entry ~0.5316, SL 0.5312, TP1 0.53188, TP2 None. Confluence: none.</div>
+      <div class="notes">MSS confirmed LONG [no FVG/breaker confluence]. Entry ~0.5316, SL 0.5312, TP1 0.53188, TP2 None. Confluence: none.</div>
     </div>
     
       
@@ -510,33 +610,42 @@
       <div class="range">5AM NY Candle: 0.5316 — 0.5337</div>
       
         <div class="levels">
-          <div class="row"><span>Swept</span><b>5AM NY Candle LOW</b></div>
-          <div class="row"><span>Sweep price</span><b>0.5314</b></div>
+          <div class="row"><span>Swept</span><b>5AM NY Candle HIGH</b></div>
+          <div class="row"><span>Sweep price</span><b>0.5338</b></div>
         </div>
         
       <div class="notes">Sweep of 5AM range detected - waiting for MSS confirmation (check 5m/15m for entry timing).</div>
     </div>
     
       
+    <div class="setup-card mss-card">
+      <div class="setup-header">
+        <span class="setup-name">NY 5AM CRT (5m confirmed)</span>
+        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
+      </div>
+      <div class="range">CRT Range: 0.5316 — 0.5337</div>
+      <div class="levels">
+        <div class="dir" style="color:#1e9e5a">BUY</div>
+        
+        <div class="row"><span>Entry</span><b>0.5325</b></div>
+        <div class="row"><span>Stop Loss</span><b>0.5314</b></div>
+        <div class="row"><span>TP1 (→ move SL to BE)</span><b>0.5337</b></div>
+        <div class="row"><span>TP2</span><b>—</b></div>
+        <div class="row"><span>Confluence</span><b>FVG, Breaker Block, Precise Breaker Block</b></div>
+        
+      </div>
+      <div class="notes">5m fully confirmed LONG off NY CRT range (0.5316–0.5337). Entry ~0.5325, SL 0.5314. Confluence: FVG, Breaker Block, Precise Breaker Block.</div>
+    </div>
+    
       
     <div class="setup-card">
       <div class="setup-header">
-        <span class="setup-name">Major Liquidity (30m)</span>
-        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
+        <span class="setup-name">Major Liquidity (15m)</span>
+        <span class="status-pill" style="background:#555">WAITING</span>
       </div>
-      <div class="range">Consolidation Range (6H/3L touches): 0.5305 — 0.5329</div>
+      <div class="range">Consolidation Range (2H/3L touches): 0.5318 — 0.5344</div>
       
-        <div class="levels">
-          <div class="dir" style="color:#c0392b">SELL</div>
-          
-          <div class="row"><span>Entry</span><b>0.5315</b></div>
-          <div class="row"><span>Stop Loss</span><b>0.5334</b></div>
-          <div class="row"><span>TP1 (→ move SL to BE)</span><b>0.5315</b></div>
-          <div class="row"><span>TP2</span><b>0.5311</b></div>
-          <div class="row"><span>Confluence</span><b>FVG, Breaker Block, Order Block, Precise Breaker Block</b></div>
-        </div>
-        
-      <div class="notes">MSS confirmed SHORT after major liquidity grab at 0.5334 (range: 0.5305 — 0.5329). Entry ~0.5315, SL 0.5334, TP1 0.53148, TP2 0.53112. Confluence: FVG, Breaker Block, Order Block, Precise Breaker Block.</div>
+      <div class="notes">Consolidation zone identified: 0.5318 — 0.5344 (2 high touches, 3 low touches). Watching for a liquidity grab (wick sweep of either side).</div>
     </div>
     
     </div>
@@ -574,22 +683,17 @@
       
     <div class="setup-card">
       <div class="setup-header">
-        <span class="setup-name">Major Liquidity (15m)</span>
-        <span class="status-pill" style="background:#1e9e5a">SIGNAL LIVE</span>
+        <span class="setup-name">Major Liquidity (30m)</span>
+        <span class="status-pill" style="background:#c9a227">SWEPT — awaiting MSS</span>
       </div>
-      <div class="range">Consolidation Range (9H/4L touches): 25030.8000 — 25151.3000</div>
+      <div class="range">Consolidation Range (6H/2L touches): 25030.8000 — 25151.3000</div>
       
         <div class="levels">
-          <div class="dir" style="color:#1e9e5a">BUY</div>
-          
-          <div class="row"><span>Entry</span><b>25144.3000</b></div>
-          <div class="row"><span>Stop Loss</span><b>24999.8000</b></div>
-          <div class="row"><span>TP1 (→ move SL to BE)</span><b>25145.0000</b></div>
-          <div class="row"><span>TP2</span><b>25151.3000</b></div>
-          <div class="row"><span>Confluence</span><b>FVG, Breaker Block, Order Block, Precise Breaker Block</b></div>
+          <div class="row"><span>Swept</span><b>Consolidation Range (6H/2L touches) LOW</b></div>
+          <div class="row"><span>Sweep price</span><b>24999.8000</b></div>
         </div>
         
-      <div class="notes">MSS confirmed LONG after major liquidity grab at 24999.8000 (range: 25030.8000 — 25151.3000). Entry ~25144.3000, SL 24999.8000, TP1 25145.0, TP2 25151.3. Confluence: FVG, Breaker Block, Order Block, Precise Breaker Block.</div>
+      <div class="notes">Liquidity grab of range LOW detected at 24999.8000 (range: 25030.8000 — 25151.3000). Waiting for MSS confirmation of reversal.</div>
     </div>
     
     </div>
