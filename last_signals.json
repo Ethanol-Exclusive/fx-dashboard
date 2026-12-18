@@ -1,3 +1,7 @@
 {
-  "GOLD|Major Liquidity (30m)|short|3676.26500": true
+  "GOLD|Major Liquidity (1h)|short|3672.24000": true,
+  "EURUSD|Daily PDH/PDL|short|1.07226": true,
+  "GBPUSD|Daily PDH/PDL|short|1.27820": true,
+  "USDCAD|Daily PDH/PDL|long|1.44381": true,
+  "NZDUSD|Daily PDH/PDL|short|0.53456": true
 }
