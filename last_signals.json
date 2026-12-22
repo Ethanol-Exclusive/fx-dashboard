@@ -1,5 +1,8 @@
 {
-  "GOLD|Major Liquidity (15m)|short|3620.50000": true,
-  "BTCUSD|Major Liquidity (15m)|long|44845.98828": true,
-  "AUDUSD|Daily PDH/PDL|short|0.64813": true
+  "GOLD|Major Liquidity (30m)|long|3623.50000": true,
+  "EURUSD|Daily PDH/PDL|short|1.06929": true,
+  "USDJPY|Daily PDH/PDL|long|161.63000": true,
+  "GBPUSD|Daily PDH/PDL|long|1.27667": true,
+  "AUDUSD|Daily PDH/PDL|short|0.64813": true,
+  "US30|Major Liquidity (15m)|short|49812.89062": true
 }
