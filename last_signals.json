@@ -1,15 +1,7 @@
 {
   "GOLD|Daily PDH/PDL|long|3612.60010": true,
-  "GOLD|NY 5AM CRT|long|3612.60010": true,
   "GOLD|Major Liquidity (30m)|short|3610.00000": true,
-  "GOLD|5m_CRT_confirmed|long|3610.39990": true,
-  "EURUSD|5m_CRT_confirmed|long|1.06781": true,
-  "USDJPY|5m_CRT_confirmed|short|161.76500": true,
-  "BTCUSD|5m_CRT_confirmed|long|47031.69922": true,
-  "AUDUSD|NY 5AM CRT|long|0.64927": true,
-  "AUDUSD|5m_CRT_confirmed|long|0.64927": true,
-  "USDCAD|Daily PDH/PDL|short|1.43590": true,
-  "USDCAD|5m_CRT_confirmed|short|1.43833": true,
-  "NZDUSD|NY 5AM CRT|long|0.53758": true,
-  "NZDUSD|5m_CRT_confirmed|long|0.53694": true
+  "EURUSD|Daily PDH/PDL|long|1.06792": true,
+  "GBPUSD|Daily PDH/PDL|long|1.27510": true,
+  "USDCAD|Daily PDH/PDL|short|1.43590": true
 }
