@@ -1,8 +1,3 @@
 {
-  "GOLD|NY 5AM CRT|long|3612.60010": true,
-  "GOLD|Major Liquidity (30m)|short|3610.00000": true,
-  "USDJPY|NY 5AM CRT|short|161.88100": true,
-  "BTCUSD|Daily PDH/PDL|short|49628.67188": true,
-  "BTCUSD|NY 5AM CRT|long|49703.41016": true,
-  "BTCUSD|5m_CRT_confirmed|long|49703.41016": true
+  "GOLD|Major Liquidity (30m)|short|3610.00000": true
 }
