@@ -1,4 +1,10 @@
 {
+  "GOLD|Major Liquidity (30m)|long|3563.89990": true,
+  "NAS100|Major Liquidity (15m)|short|27663.28906": true,
   "BTCUSD|Daily PDH/PDL|long|48657.91016": true,
-  "BTCUSD|Major Liquidity (15m)|short|48082.85156": true
+  "BTCUSD|Major Liquidity (15m)|short|48082.30078": true,
+  "AUDUSD|5m_CRT_confirmed|long|0.64851": true,
+  "USDCAD|Daily PDH/PDL|short|1.43966": true,
+  "NZDUSD|Daily PDH/PDL|long|0.53634": true,
+  "NZDUSD|Major Liquidity (30m)|long|0.53619": true
 }
