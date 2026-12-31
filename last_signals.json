@@ -1,5 +1,8 @@
 {
+  "GOLD|Daily PDH/PDL|short|3561.80005": true,
   "NAS100|Major Liquidity (15m)|short|27663.28906": true,
+  "EURUSD|Daily PDH/PDL|long|1.06000": true,
   "GBPUSD|Daily PDH/PDL|long|1.27065": true,
-  "GBPUSD|Major Liquidity (15m)|long|1.27065": true
+  "BTCUSD|Daily PDH/PDL|short|49587.64062": true,
+  "AUDUSD|5m_CRT_confirmed|short|0.64859": true
 }
